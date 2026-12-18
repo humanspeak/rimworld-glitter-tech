@@ -193,7 +193,7 @@ jobs:
       - name: Setup steamcmd
         if: steps.cfg.outputs.ready == 'true'
         id: steamcmd
-        uses: andriivitiv/setup-steamcmd@36b19fc86c5f39214c643bb631aeb86edf5ccafa # v1
+        uses: andriivitiv/setup-steamcmd@afc45f145b95c175c3a3862d3ca84756537d48e8 # v1
 
       - name: Restore Steam login (config.vdf)
         if: steps.cfg.outputs.ready == 'true'
