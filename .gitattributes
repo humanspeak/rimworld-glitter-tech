@@ -8,3 +8,4 @@ README.md export-ignore
 .gitattributes export-ignore
 .gitignore export-ignore
 .github export-ignore
+workshop export-ignore
