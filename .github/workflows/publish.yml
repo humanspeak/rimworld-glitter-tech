@@ -1,0 +1,242 @@
+name: Build and publish to Steam Workshop
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions: {}
+
+# One run at a time, so two merges can't compute the same next version.
+concurrency:
+  group: steam-workshop-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  meta:
+    name: Check PR labels and compute version
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      skip: ${{ steps.pr.outputs.skip }}
+      changenote: ${{ steps.pr.outputs.changenote }}
+      version: ${{ steps.pr.outputs.version }}
+    steps:
+      - name: Find PR, compute next version
+        id: pr
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const sha = context.sha;
+            const short = sha.substring(0, 7);
+            const SEMVER = /^v(\d+)\.(\d+)\.(\d+)$/;
+
+            const prs = context.payload.pull_request ? [context.payload.pull_request] :
+              (await github.rest.repos.listPullRequestsAssociatedWithCommit({owner, repo, commit_sha: sha})).data;
+            const pr = prs.find(p => p.base.ref === 'main' && (context.payload.pull_request || p.merged_at));
+
+            let labels = [];
+            let title;
+            if (pr) {
+              labels = pr.labels.map(l => l.name);
+              title = `${pr.title} (#${pr.number}, ${short})`;
+              core.info(`PR #${pr.number}: "${pr.title}" labels=[${labels.join(', ')}]`);
+            } else {
+              const msg = (context.payload.head_commit && context.payload.head_commit.message) || '';
+              title = `${msg.split('\n')[0]} (${short})`;
+              core.info('No PR associated with this commit (direct push); using the default version policy.');
+            }
+
+            const skip = context.eventName !== 'push' || labels.includes('skip-publish') ||
+              (!pr && title.includes('[skip-publish]')) || context.actor === 'dependabot[bot]';
+            const tags = await github.paginate(github.rest.repos.listTags, { owner, repo, per_page: 100 });
+            const versions = tags.map(t => t.name.match(SEMVER)).filter(Boolean).map(m => m.slice(1, 4).map(Number));
+            versions.sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]);
+            let version;
+            if (versions.length === 0) {
+              version = '1.0.0';
+            } else {
+              let [major, minor, patch] = versions[versions.length - 1];
+              const latest = `${major}.${minor}.${patch}`;
+              const bump = labels.includes('major') ? 'major' : labels.includes('minor') ? 'minor' : 'patch';
+              if (bump === 'major') { major++; minor = 0; patch = 0; }
+              else if (bump === 'minor') { minor++; patch = 0; }
+              else patch++;
+              version = `${major}.${minor}.${patch}`;
+              core.info(`Latest tag v${latest}, ${bump} bump -> ${version}`);
+            }
+
+            core.setOutput('skip', String(skip));
+            core.setOutput('version', version);
+            core.setOutput('changenote', `v${version}: ${title.replace(/[\r\n\0]/g, " ").slice(0, 300)}`);
+
+  build:
+    needs: meta
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      VERSION: ${{ needs.meta.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Export tracked mod files
+        run: |
+          set -eo pipefail
+          mkdir content
+          git archive HEAD | tar -x -C content
+          test ! -e content/Source
+          test ! -e content/.github
+          test ! -e content/About/PublishedFileId.txt
+          test -s content/About/Preview.png
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Rebuild GTArmorBills from source
+        run: |
+          dotnet build .github/Mod.csproj -c Release -o "$RUNNER_TEMP/compiled"
+          cp "$RUNNER_TEMP/compiled/GTArmorBills.dll" "content/Assemblies/GTArmorBills.dll"
+
+
+      - name: Validate RimWorld package and stamp release version
+        shell: python
+        run: |
+          import os, pathlib, re, xml.etree.ElementTree as ET
+          root = pathlib.Path('content')
+          for file in root.rglob('*'):
+              if file.is_symlink() or (file.is_file() and file.suffix.lower() not in
+                  {'.xml', '.dll', '.png', '.dds', '.wav'}):
+                  raise ValueError(f'Unexpected package entry {file}')
+              if file.suffix.lower() == '.xml':
+                  ET.parse(file)
+          about = root / 'About/About.xml'
+          doc = ET.parse(about)
+          mod = doc.getroot()
+          assert mod.tag == 'ModMetaData'
+          assert mod.findtext('packageId') == 'humanspeak.glittertechexpanded'
+          assert '1.7' in [v.text for v in mod.findall('supportedVersions/li')]
+          version = os.environ['VERSION']
+          assert re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+', version)
+          field = mod.find('modVersion')
+          if field is None:
+              field = ET.SubElement(mod, 'modVersion')
+          field.text = version
+          doc.write(about, encoding='utf-8', xml_declaration=True)
+          assert ET.parse(about).findtext('modVersion') == version
+          for path in ['Assemblies/GTArmorBills.dll', 'Assemblies/GlitterTech.dll', 'LoadFolders.xml', '1.7/Defs/GT_PolyArmor_Core.xml']:
+              assert (root / path).stat().st_size > 0, path
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ github.event.repository.name }}
+          path: content/
+          if-no-files-found: error
+
+  publish:
+    name: Publish to Steam Workshop
+    needs: [meta, build]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.meta.outputs.skip == 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: steam
+    permissions:
+      contents: write # create the vX.Y.Z tag
+    env:
+      VERSION: ${{ needs.meta.outputs.version }}
+      WORKSHOP_ITEM_ID: ${{ vars.WORKSHOP_ITEM_ID }}
+      CHANGENOTE: ${{ needs.meta.outputs.changenote }}
+    steps:
+      - name: Check configuration
+        id: cfg
+        env:
+          HAS_LOGIN: ${{ secrets.STEAM_USERNAME != '' && secrets.STEAM_CONFIG_VDF != '' }}
+        run: |
+          if [[ -z "$WORKSHOP_ITEM_ID" || "$HAS_LOGIN" != true ]]; then
+            echo "::warning::Missing Steam configuration. Skipping upload and tag."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          elif [[ "$WORKSHOP_ITEM_ID" != "3858264686" ]]; then
+            echo "::error::Unexpected Workshop ID for this repository"
+            exit 1
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Download validated mod directory
+        if: steps.cfg.outputs.ready == 'true'
+        uses: actions/download-artifact@v8
+        with:
+          name: ${{ github.event.repository.name }}
+          path: ${{ runner.temp }}/workshop-content
+
+      - name: Setup steamcmd
+        if: steps.cfg.outputs.ready == 'true'
+        id: steamcmd
+        uses: andriivitiv/setup-steamcmd@36b19fc86c5f39214c643bb631aeb86edf5ccafa # v1
+
+      - name: Restore Steam login (config.vdf)
+        if: steps.cfg.outputs.ready == 'true'
+        env:
+          STEAM_CONFIG_VDF: ${{ secrets.STEAM_CONFIG_VDF }}
+          STEAMCMD_DIR: ${{ steps.steamcmd.outputs.directory }}
+        run: |
+          umask 077
+          # Same approach as game-ci/steam-deploy: write the logged-in config.vdf
+          # to both possible steamcmd config locations.
+          for dir in "$HOME/Steam/config" "$STEAMCMD_DIR/config"; do
+            mkdir -p "$dir"
+            echo "$STEAM_CONFIG_VDF" | base64 -d > "$dir/config.vdf"
+            chmod 600 "$dir/config.vdf"
+          done
+
+      - name: Publish Workshop item
+        if: steps.cfg.outputs.ready == 'true'
+        env:
+          STEAM_USERNAME: ${{ secrets.STEAM_USERNAME }}
+        run: |
+          content="$RUNNER_TEMP/workshop-content"
+          test -s "$content/About/About.xml"
+          test ! -e "$content/About/PublishedFileId.txt"
+          # Escape for a VDF quoted string.
+          note="$(printf '%s' "$CHANGENOTE" | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g')"
+          vdf="$RUNNER_TEMP/workshop_item.vdf"
+          cat > "$vdf" <<EOF
+          "workshopitem"
+          {
+            "appid" "294100"
+            "publishedfileid" "$WORKSHOP_ITEM_ID"
+            "contentfolder" "$content"
+            "changenote" "$note"
+          }
+          EOF
+
+          set +e
+          steamcmd +@ShutdownOnFailedCommand 1 +@NoPromptForPassword 1 +login "$STEAM_USERNAME" +workshop_build_item "$vdf" +quit 2>&1 | tee "$RUNNER_TEMP/steamcmd.log"
+          code=${PIPESTATUS[0]}
+          set -e
+          if [ "$code" -ne 0 ] || ! grep -Eiq 'Committing update.*Success|Success.*(updated|uploaded).*item' "$RUNNER_TEMP/steamcmd.log"; then
+            echo "::error::steamcmd failed (exit $code). If the login failed, refresh STEAM_CONFIG_VDF through Terraform."
+            exit 1
+          fi
+          echo "::notice::Published Workshop item $WORKSHOP_ITEM_ID ($VERSION)"
+
+      - name: Tag v${{ env.VERSION }}
+        if: steps.cfg.outputs.ready == 'true'
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const tag = `v${process.env.VERSION}`;
+            await github.rest.git.createRef({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              ref: `refs/tags/${tag}`,
+              sha: context.sha,
+            });
+            core.notice(`Tagged ${context.sha.substring(0, 7)} as ${tag}`);
