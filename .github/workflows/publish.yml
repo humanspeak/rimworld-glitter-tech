@@ -95,6 +95,7 @@ jobs:
           test ! -e content/.github
           test ! -e content/About/PublishedFileId.txt
           test -s content/About/Preview.png
+          test "$(stat -c%s content/About/Preview.png)" -lt 1048576
 
       - uses: actions/setup-dotnet@v6
         with:
@@ -226,6 +227,7 @@ jobs:
             "appid" "294100"
             "publishedfileid" "$WORKSHOP_ITEM_ID"
             "contentfolder" "$content"
+            "previewfile" "$content/About/Preview.png"
             "title" "$(cat workshop/title.txt)"
             "description" "$(cat workshop/description.bbcode)"
             "changenote" "$note"
