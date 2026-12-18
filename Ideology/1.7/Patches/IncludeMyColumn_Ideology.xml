@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Vanilla Expanded Framework converts the vanilla column requirement into a list. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/PreceptDef[defName="IdeoBuilding"]/buildingRoomRequirements/li[@Class="RoomRequirement_ThingAnyOfCount"]/things[li="Column" and not(li="Column_Glowing")]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/PreceptDef[defName="IdeoBuilding"]/buildingRoomRequirements/li[@Class="RoomRequirement_ThingAnyOfCount"]/things[li="Column" and not(li="Column_Glowing")]</xpath>
+      <value><li>Column_Glowing</li></value>
+    </match>
+  </Operation>
+</Patch>

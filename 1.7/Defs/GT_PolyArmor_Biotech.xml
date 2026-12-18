@@ -1,0 +1,294 @@
+<Defs>
+  <ThingDef ParentName="ApparelArmorHelmetMechanitorBase" MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>GT_AlphaPoly_Apparel_ArmorHelmetMechCommander</defName>
+    <label>alpha-poly mechcommander helmet</label>
+    <description>Reinforced with alpha-poly plating for improved sharp, blunt and heat protection and increased durability.\n\nA alpha-poly combat helmet designed for battle mechanitors. It is embedded with computers and signal enhancers that moderately increase the wearer's maximum control bandwidth. This allows the mechanitor to control more mechs.</description>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/MechcommanderHelmet/MechcommanderHelmet</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>225</MaxHitPoints>
+      <ArmorRating_Sharp>0.84</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.4</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.445</ArmorRating_Heat>
+      <Insulation_Cold>3</Insulation_Cold>
+      <Insulation_Heat>1.5</Insulation_Heat>
+    </statBases>
+    <equippedStatOffsets>
+      <MechBandwidth>6</MechBandwidth>
+      <VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">0.67</VacuumResistance>
+    </equippedStatOffsets>
+    <recipeMaker Inherit="False">
+      <researchPrerequisite>StandardMechtech</researchPrerequisite>
+      <recipeUsers>
+        <li>TableMachining</li>
+      </recipeUsers>
+      <workSkill>Crafting</workSkill>
+      <unfinishedThingDef>UnfinishedTechArmor</unfinishedThingDef>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+      <displayPriority>710</displayPriority>
+    </recipeMaker>
+    <costList Inherit="False">
+      <SignalChip>1</SignalChip>
+      <ComponentIndustrial>6</ComponentIndustrial>
+      <AlphaPoly>60</AlphaPoly>
+    </costList>
+    <apparel>
+      <scoreOffset>4</scoreOffset>
+      <mechanitorApparel>true</mechanitorApparel>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/MechcommanderHelmet/MechcommanderHelmet</wornGraphicPath>
+    </apparel>
+    <generateCommonality>0</generateCommonality>
+    <tradeability>Sellable</tradeability>
+  </ThingDef>
+  <ThingDef ParentName="ApparelArmorHelmetMechanitorBase" MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>GT_BetaPoly_Apparel_ArmorHelmetMechCommander</defName>
+    <label>beta-poly mechcommander helmet</label>
+    <description>Reinforced with beta-poly plating for improved sharp, blunt and heat protection and increased durability.\n\nA beta-poly combat helmet designed for battle mechanitors. It is embedded with computers and signal enhancers that moderately increase the wearer's maximum control bandwidth. This allows the mechanitor to control more mechs.</description>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/MechcommanderHelmet/MechcommanderHelmet</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <ArmorRating_Sharp>0.99</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.5</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.545</ArmorRating_Heat>
+      <Insulation_Cold>3</Insulation_Cold>
+      <Insulation_Heat>1.5</Insulation_Heat>
+    </statBases>
+    <equippedStatOffsets>
+      <MechBandwidth>6</MechBandwidth>
+      <VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">0.67</VacuumResistance>
+    </equippedStatOffsets>
+    <recipeMaker Inherit="False">
+      <researchPrerequisite>StandardMechtech</researchPrerequisite>
+      <recipeUsers>
+        <li>TableMachining</li>
+      </recipeUsers>
+      <workSkill>Crafting</workSkill>
+      <unfinishedThingDef>UnfinishedTechArmor</unfinishedThingDef>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+      <displayPriority>710</displayPriority>
+    </recipeMaker>
+    <costList Inherit="False">
+      <SignalChip>1</SignalChip>
+      <ComponentIndustrial>6</ComponentIndustrial>
+      <BetaPoly>60</BetaPoly>
+    </costList>
+    <apparel>
+      <scoreOffset>4</scoreOffset>
+      <mechanitorApparel>true</mechanitorApparel>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/MechcommanderHelmet/MechcommanderHelmet</wornGraphicPath>
+    </apparel>
+    <generateCommonality>0</generateCommonality>
+    <tradeability>Sellable</tradeability>
+  </ThingDef>
+  <ThingDef ParentName="ApparelArmorHelmetMechanitorBase" MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>GT_AlphaPoly_Apparel_ArmorHelmetMechlordHelmet</defName>
+    <label>alpha-poly mechlord helmet</label>
+    <description>Reinforced with alpha-poly plating for improved sharp, blunt and heat protection and increased durability.\n\nA heavy alpha-poly helmet packed with mechanitor-assistance gear. The mechlord helmet dramatically amplifies a mechanitor's bandwidth, but is somewhat less protective than dedicated heavy armor.</description>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/MechlordHelmet/MechlordHelmet</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>360</MaxHitPoints>
+      <ArmorRating_Sharp>1.07</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.5</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.56</ArmorRating_Heat>
+    </statBases>
+    <equippedStatOffsets>
+      <MechBandwidth>12</MechBandwidth>
+      <ShootingAccuracyPawn>-5</ShootingAccuracyPawn>
+      <MeleeHitChance>-0.5</MeleeHitChance>
+    </equippedStatOffsets>
+    <recipeMaker Inherit="False">
+      <researchPrerequisite>UltraMechtech</researchPrerequisite>
+      <recipeUsers>
+        <li>FabricationBench</li>
+      </recipeUsers>
+      <workSkill>Crafting</workSkill>
+      <unfinishedThingDef>UnfinishedTechArmor</unfinishedThingDef>
+      <skillRequirements>
+        <Crafting>7</Crafting>
+      </skillRequirements>
+      <displayPriority>520</displayPriority>
+    </recipeMaker>
+    <costList Inherit="False">
+      <ComponentSpacer>6</ComponentSpacer>
+      <NanostructuringChip>2</NanostructuringChip>
+      <AlphaPoly>120</AlphaPoly>
+    </costList>
+    <apparel>
+      <tags>
+        <li>RoyalTier7</li>
+        <li>Mechlord</li>
+      </tags>
+      <scoreOffset>4</scoreOffset>
+      <mechanitorApparel>true</mechanitorApparel>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/MechlordHelmet/MechlordHelmet</wornGraphicPath>
+      <forceEyesVisibleForRotations>
+        <li>1</li>
+        <li>2</li>
+        <li>3</li>
+      </forceEyesVisibleForRotations>
+    </apparel>
+    <generateCommonality>0</generateCommonality>
+    <tradeability>Sellable</tradeability>
+  </ThingDef>
+  <ThingDef ParentName="ApparelArmorHelmetMechanitorBase" MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>GT_BetaPoly_Apparel_ArmorHelmetMechlordHelmet</defName>
+    <label>beta-poly mechlord helmet</label>
+    <description>Reinforced with beta-poly plating for improved sharp, blunt and heat protection and increased durability.\n\nA heavy beta-poly helmet packed with mechanitor-assistance gear. The mechlord helmet dramatically amplifies a mechanitor's bandwidth, but is somewhat less protective than dedicated heavy armor.</description>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/MechlordHelmet/MechlordHelmet</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>480</MaxHitPoints>
+      <ArmorRating_Sharp>1.22</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.6</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.66</ArmorRating_Heat>
+    </statBases>
+    <equippedStatOffsets>
+      <MechBandwidth>12</MechBandwidth>
+      <ShootingAccuracyPawn>-5</ShootingAccuracyPawn>
+      <MeleeHitChance>-0.5</MeleeHitChance>
+    </equippedStatOffsets>
+    <recipeMaker Inherit="False">
+      <researchPrerequisite>UltraMechtech</researchPrerequisite>
+      <recipeUsers>
+        <li>FabricationBench</li>
+      </recipeUsers>
+      <workSkill>Crafting</workSkill>
+      <unfinishedThingDef>UnfinishedTechArmor</unfinishedThingDef>
+      <skillRequirements>
+        <Crafting>7</Crafting>
+      </skillRequirements>
+      <displayPriority>520</displayPriority>
+    </recipeMaker>
+    <costList Inherit="False">
+      <ComponentSpacer>6</ComponentSpacer>
+      <NanostructuringChip>2</NanostructuringChip>
+      <BetaPoly>120</BetaPoly>
+    </costList>
+    <apparel>
+      <tags>
+        <li>RoyalTier7</li>
+        <li>Mechlord</li>
+      </tags>
+      <scoreOffset>4</scoreOffset>
+      <mechanitorApparel>true</mechanitorApparel>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/MechlordHelmet/MechlordHelmet</wornGraphicPath>
+      <forceEyesVisibleForRotations>
+        <li>1</li>
+        <li>2</li>
+        <li>3</li>
+      </forceEyesVisibleForRotations>
+    </apparel>
+    <generateCommonality>0</generateCommonality>
+    <tradeability>Sellable</tradeability>
+  </ThingDef>
+  <ThingDef ParentName="ApparelArmorPowerBase" MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>GT_AlphaPoly_Apparel_MechlordSuit</defName>
+    <label>alpha-poly mechlord suit</label>
+    <description>Reinforced with alpha-poly plating for improved sharp, blunt and heat protection and increased durability.\n\nA power-assisted armor suit packed with mechanitor-assistance gear. The mechlord suit dramatically amplifies a mechanitor's bandwidth, but is somewhat less protective than dedicated heavy armor.</description>
+    <recipeMaker>
+      <researchPrerequisite>UltraMechtech</researchPrerequisite>
+      <unfinishedThingDef>UnfinishedTechArmor</unfinishedThingDef>
+      <displayPriority>530</displayPriority>
+    </recipeMaker>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/MechlordSuit/MechlordSuit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <ArmorRating_Sharp>1.07</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.5</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.56</ArmorRating_Heat>
+      <Insulation_Cold>64</Insulation_Cold>
+      <Insulation_Heat>9</Insulation_Heat>
+      <EquipDelay>11</EquipDelay>
+      <MaxHitPoints>510</MaxHitPoints>
+    </statBases>
+    <equippedStatOffsets>
+      <MechBandwidth>12</MechBandwidth>
+      <ShootingAccuracyPawn>-5</ShootingAccuracyPawn>
+      <MeleeHitChance>-0.5</MeleeHitChance>
+      <VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">0.3</VacuumResistance>
+    </equippedStatOffsets>
+    <costList Inherit="False">
+      <ComponentSpacer>8</ComponentSpacer>
+      <Uranium>20</Uranium>
+      <NanostructuringChip>2</NanostructuringChip>
+      <PowerfocusChip>1</PowerfocusChip>
+      <AlphaPoly>120</AlphaPoly>
+    </costList>
+    <apparel>
+      <tags>
+        <li>RoyalTier7</li>
+        <li>Mechlord</li>
+      </tags>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/MechlordSuit/MechlordSuit</wornGraphicPath>
+    </apparel>
+    <tradeability>Sellable</tradeability>
+    <tradeTags Inherit="False">
+      <li>HiTechArmor</li>
+    </tradeTags>
+    <generateCommonality>0</generateCommonality>
+  </ThingDef>
+  <ThingDef ParentName="ApparelArmorPowerBase" MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>GT_BetaPoly_Apparel_MechlordSuit</defName>
+    <label>beta-poly mechlord suit</label>
+    <description>Reinforced with beta-poly plating for improved sharp, blunt and heat protection and increased durability.\n\nA power-assisted armor suit packed with mechanitor-assistance gear. The mechlord suit dramatically amplifies a mechanitor's bandwidth, but is somewhat less protective than dedicated heavy armor.</description>
+    <recipeMaker>
+      <researchPrerequisite>UltraMechtech</researchPrerequisite>
+      <unfinishedThingDef>UnfinishedTechArmor</unfinishedThingDef>
+      <displayPriority>530</displayPriority>
+    </recipeMaker>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/MechlordSuit/MechlordSuit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <ArmorRating_Sharp>1.22</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.6</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.66</ArmorRating_Heat>
+      <Insulation_Cold>64</Insulation_Cold>
+      <Insulation_Heat>9</Insulation_Heat>
+      <EquipDelay>11</EquipDelay>
+      <MaxHitPoints>680</MaxHitPoints>
+    </statBases>
+    <equippedStatOffsets>
+      <MechBandwidth>12</MechBandwidth>
+      <ShootingAccuracyPawn>-5</ShootingAccuracyPawn>
+      <MeleeHitChance>-0.5</MeleeHitChance>
+      <VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">0.3</VacuumResistance>
+    </equippedStatOffsets>
+    <costList Inherit="False">
+      <ComponentSpacer>8</ComponentSpacer>
+      <Uranium>20</Uranium>
+      <NanostructuringChip>2</NanostructuringChip>
+      <PowerfocusChip>1</PowerfocusChip>
+      <BetaPoly>120</BetaPoly>
+    </costList>
+    <apparel>
+      <tags>
+        <li>RoyalTier7</li>
+        <li>Mechlord</li>
+      </tags>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/MechlordSuit/MechlordSuit</wornGraphicPath>
+    </apparel>
+    <tradeability>Sellable</tradeability>
+    <tradeTags Inherit="False">
+      <li>HiTechArmor</li>
+    </tradeTags>
+    <generateCommonality>0</generateCommonality>
+  </ThingDef>
+</Defs>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<loadFolders>
+  <v1.7>
+    <li>/</li>
+    <li>1.7</li>
+    <li IfModActive="Ludeon.RimWorld.Royalty">Royalty/1.7</li>
+    <li IfModActiveAll="Ludeon.RimWorld.Ideology,oskarpotocki.vanillafactionsexpanded.core">Ideology/1.7</li>
+    <li IfModActive="Ludeon.RimWorld.Odyssey">Odyssey/1.7</li>
+  </v1.7>
+</loadFolders>

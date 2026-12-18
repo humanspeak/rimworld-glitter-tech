@@ -1,0 +1,1006 @@
+<Defs>
+  <ThingDef ParentName="ApparelArmorCataphractBase">
+    <defName>GT_AlphaPoly_Apparel_ArmorCataphract</defName>
+    <label>alpha-poly cataphract armor</label>
+    <description>Reinforced with alpha-poly plating for improved sharp, blunt and heat protection and increased durability.\n\nA suit of heavy powered armor, built for maximum protection at the cost of mobility. Heavy layered alpha-poly plates with solid ablative coatings stop all but the most well-aimed or powerful attacks. Neuro-memetic assistors prevent the suit's massive weight from immobilizing the wearer entirely, but the suit is still quite cumbersome.\n\nArmor like this is used by imperial cataphracts to break heavily fortified positions in frontal assaults when no other option is available.</description>
+    <tradeTags>
+      <li>Armor</li>
+    </tradeTags>
+    <recipeMaker>
+      <displayPriority>125</displayPriority>
+    </recipeMaker>
+    <generateCommonality>0</generateCommonality>
+    <tradeability>Sellable</tradeability>
+    <costList Inherit="False">
+      <ComponentSpacer>6</ComponentSpacer>
+      <Uranium>50</Uranium>
+      <AlphaPoly>150</AlphaPoly>
+    </costList>
+    <statBases>
+      <MaxHitPoints>600</MaxHitPoints>
+      <ArmorRating_Sharp>1.35</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.6</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.7</ArmorRating_Heat>
+    </statBases>
+  </ThingDef>
+  <ThingDef ParentName="ApparelArmorCataphractBase">
+    <defName>GT_BetaPoly_Apparel_ArmorCataphract</defName>
+    <label>beta-poly cataphract armor</label>
+    <description>Reinforced with beta-poly plating for improved sharp, blunt and heat protection and increased durability.\n\nA suit of heavy powered armor, built for maximum protection at the cost of mobility. Heavy layered beta-poly plates with solid ablative coatings stop all but the most well-aimed or powerful attacks. Neuro-memetic assistors prevent the suit's massive weight from immobilizing the wearer entirely, but the suit is still quite cumbersome.\n\nArmor like this is used by imperial cataphracts to break heavily fortified positions in frontal assaults when no other option is available.</description>
+    <tradeTags>
+      <li>Armor</li>
+    </tradeTags>
+    <recipeMaker>
+      <displayPriority>125</displayPriority>
+    </recipeMaker>
+    <generateCommonality>0</generateCommonality>
+    <tradeability>Sellable</tradeability>
+    <costList Inherit="False">
+      <ComponentSpacer>6</ComponentSpacer>
+      <Uranium>50</Uranium>
+      <BetaPoly>150</BetaPoly>
+    </costList>
+    <statBases>
+      <MaxHitPoints>800</MaxHitPoints>
+      <ArmorRating_Sharp>1.5</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.7</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.8</ArmorRating_Heat>
+    </statBases>
+  </ThingDef>
+  <ThingDef ParentName="ApparelArmorCataphractBase">
+    <defName>GT_AlphaPoly_Apparel_ArmorCataphractPhoenix</defName>
+    <label>alpha-poly phoenix armor</label>
+    <description>Reinforced with alpha-poly plating for improved sharp, blunt and heat protection and increased durability.\n\nA variant of cataphract armor with a shoulder-mounted flamebolt launcher. This armor is slightly less protective than standard cataphract armor against normal damage, but is especially flame-resistant. The flamebolt launcher has very limited ammo and must be reloaded after use.\n\nPhoenixes specialize in clearing out very confined spaces full of enemies, as in underground or shipborne operations. They can absorb hits while moving down a corridor, fill rooms with flame, and emerge from the smoke unscathed.</description>
+    <statBases>
+      <Flammability>0.1</Flammability>
+      <ArmorRating_Sharp>1.3</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.55</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.85</ArmorRating_Heat>
+      <Insulation_Heat>100</Insulation_Heat>
+      <MaxHitPoints>600</MaxHitPoints>
+    </statBases>
+    <equippedStatOffsets>
+      <Flammability>-0.68</Flammability>
+    </equippedStatOffsets>
+    <costList Inherit="False">
+      <ComponentSpacer>6</ComponentSpacer>
+      <Uranium>50</Uranium>
+      <ComponentIndustrial>4</ComponentIndustrial>
+      <Chemfuel>40</Chemfuel>
+      <AlphaPoly>225</AlphaPoly>
+    </costList>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/PhoenixArmor/PhoenixArmor</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <apparel>
+      <scoreOffset>4</scoreOffset>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/PhoenixArmor/PhoenixArmor</wornGraphicPath>
+    </apparel>
+    <comps>
+      <li Class="CompProperties_ApparelReloadable">
+        <maxCharges>1</maxCharges>
+        <ammoDef>Chemfuel</ammoDef>
+        <ammoCountPerCharge>40</ammoCountPerCharge>
+        <baseReloadTicks>60</baseReloadTicks>
+        <soundReload>Standard_Reload</soundReload>
+        <hotKey>Misc4</hotKey>
+        <chargeNoun>incendiary</chargeNoun>
+        <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+      </li>
+    </comps>
+    <verbs>
+      <li>
+        <label>launch incendiary</label>
+        <verbClass>Verb_LaunchProjectileStatic</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <onlyManualCast>True</onlyManualCast>
+        <range>14.9</range>
+        <forcedMissRadius>1.9</forcedMissRadius>
+        <warmupTime>1.5</warmupTime>
+        <noiseRadius>4</noiseRadius>
+        <soundCast>Shot_IncendiaryLauncher</soundCast>
+        <soundCastTail>GunTail_Medium</soundCastTail>
+        <muzzleFlashScale>14</muzzleFlashScale>
+        <drawHighlightWithLineOfSight>true</drawHighlightWithLineOfSight>
+        <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+        </targetParams>
+        <defaultProjectile>Proj_GrenadePhoenixFire</defaultProjectile>
+        <rangedFireRulepack>Combat_RangedFire_Thrown</rangedFireRulepack>
+      </li>
+    </verbs>
+    <tradeTags>
+      <li>Armor</li>
+    </tradeTags>
+    <recipeMaker>
+      <displayPriority>135</displayPriority>
+    </recipeMaker>
+    <generateCommonality>0</generateCommonality>
+    <tradeability>Sellable</tradeability>
+  </ThingDef>
+  <ThingDef ParentName="ApparelArmorCataphractBase">
+    <defName>GT_BetaPoly_Apparel_ArmorCataphractPhoenix</defName>
+    <label>beta-poly phoenix armor</label>
+    <description>Reinforced with beta-poly plating for improved sharp, blunt and heat protection and increased durability.\n\nA variant of cataphract armor with a shoulder-mounted flamebolt launcher. This armor is slightly less protective than standard cataphract armor against normal damage, but is especially flame-resistant. The flamebolt launcher has very limited ammo and must be reloaded after use.\n\nPhoenixes specialize in clearing out very confined spaces full of enemies, as in underground or shipborne operations. They can absorb hits while moving down a corridor, fill rooms with flame, and emerge from the smoke unscathed.</description>
+    <statBases>
+      <Flammability>0.1</Flammability>
+      <ArmorRating_Sharp>1.45</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.65</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.95</ArmorRating_Heat>
+      <Insulation_Heat>100</Insulation_Heat>
+      <MaxHitPoints>800</MaxHitPoints>
+    </statBases>
+    <equippedStatOffsets>
+      <Flammability>-0.68</Flammability>
+    </equippedStatOffsets>
+    <costList Inherit="False">
+      <ComponentSpacer>6</ComponentSpacer>
+      <Uranium>50</Uranium>
+      <ComponentIndustrial>4</ComponentIndustrial>
+      <Chemfuel>40</Chemfuel>
+      <BetaPoly>225</BetaPoly>
+    </costList>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/PhoenixArmor/PhoenixArmor</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <apparel>
+      <scoreOffset>4</scoreOffset>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/PhoenixArmor/PhoenixArmor</wornGraphicPath>
+    </apparel>
+    <comps>
+      <li Class="CompProperties_ApparelReloadable">
+        <maxCharges>1</maxCharges>
+        <ammoDef>Chemfuel</ammoDef>
+        <ammoCountPerCharge>40</ammoCountPerCharge>
+        <baseReloadTicks>60</baseReloadTicks>
+        <soundReload>Standard_Reload</soundReload>
+        <hotKey>Misc4</hotKey>
+        <chargeNoun>incendiary</chargeNoun>
+        <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+      </li>
+    </comps>
+    <verbs>
+      <li>
+        <label>launch incendiary</label>
+        <verbClass>Verb_LaunchProjectileStatic</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <onlyManualCast>True</onlyManualCast>
+        <range>14.9</range>
+        <forcedMissRadius>1.9</forcedMissRadius>
+        <warmupTime>1.5</warmupTime>
+        <noiseRadius>4</noiseRadius>
+        <soundCast>Shot_IncendiaryLauncher</soundCast>
+        <soundCastTail>GunTail_Medium</soundCastTail>
+        <muzzleFlashScale>14</muzzleFlashScale>
+        <drawHighlightWithLineOfSight>true</drawHighlightWithLineOfSight>
+        <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+        </targetParams>
+        <defaultProjectile>Proj_GrenadePhoenixFire</defaultProjectile>
+        <rangedFireRulepack>Combat_RangedFire_Thrown</rangedFireRulepack>
+      </li>
+    </verbs>
+    <tradeTags>
+      <li>Armor</li>
+    </tradeTags>
+    <recipeMaker>
+      <displayPriority>135</displayPriority>
+    </recipeMaker>
+    <generateCommonality>0</generateCommonality>
+    <tradeability>Sellable</tradeability>
+  </ThingDef>
+  <ThingDef ParentName="ApparelArmorCataphractBase">
+    <defName>GT_AlphaPoly_Apparel_ArmorCataphractPrestige</defName>
+    <label>alpha-poly prestige cataphract armor</label>
+    <description>Reinforced with alpha-poly plating for improved sharp, blunt and heat protection and increased durability.\n\nA suit of heavy powered armor, built for maximum protection at the cost of mobility. Heavy layered alpha-poly plates with solid ablative coatings stop all but the most well-aimed or powerful attacks. Neuro-memetic assistors prevent the suit's massive weight from immobilizing the wearer entirely, but the suit is still quite cumbersome.\n\nExpensive and beautiful, prestige armor like this is usually made for those of high status. Embedded eltex threads also enhance the wearer's psychic sensitivity.</description>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/PrestigeCataphractArmor/PrestigeCataphractArmor</texPath>
+      <shaderType>CutoutComplex</shaderType>
+    </graphicData>
+    <statBases>
+      <WorkToMake>150000</WorkToMake>
+      <MaxHitPoints>600</MaxHitPoints>
+      <ArmorRating_Sharp>1.35</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.6</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.7</ArmorRating_Heat>
+    </statBases>
+    <equippedStatOffsets>
+      <PsychicSensitivity>0.05</PsychicSensitivity>
+      <PsychicEntropyRecoveryRate>0.033</PsychicEntropyRecoveryRate>
+    </equippedStatOffsets>
+    <costList Inherit="False">
+      <ComponentSpacer>6</ComponentSpacer>
+      <Uranium>50</Uranium>
+      <Gold>18</Gold>
+      <AlphaPoly>190</AlphaPoly>
+    </costList>
+    <apparel>
+      <tags>
+        <li>PrestigeCombatGear</li>
+      </tags>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/PrestigeCataphractArmor/PrestigeCataphractArmor</wornGraphicPath>
+      <useWornGraphicMask>true</useWornGraphicMask>
+    </apparel>
+    <tradeTags>
+      <li>Armor</li>
+    </tradeTags>
+    <recipeMaker>
+      <displayPriority>165</displayPriority>
+    </recipeMaker>
+    <generateCommonality>0</generateCommonality>
+    <tradeability>Sellable</tradeability>
+  </ThingDef>
+  <ThingDef ParentName="ApparelArmorCataphractBase">
+    <defName>GT_BetaPoly_Apparel_ArmorCataphractPrestige</defName>
+    <label>beta-poly prestige cataphract armor</label>
+    <description>Reinforced with beta-poly plating for improved sharp, blunt and heat protection and increased durability.\n\nA suit of heavy powered armor, built for maximum protection at the cost of mobility. Heavy layered beta-poly plates with solid ablative coatings stop all but the most well-aimed or powerful attacks. Neuro-memetic assistors prevent the suit's massive weight from immobilizing the wearer entirely, but the suit is still quite cumbersome.\n\nExpensive and beautiful, prestige armor like this is usually made for those of high status. Embedded eltex threads also enhance the wearer's psychic sensitivity.</description>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/PrestigeCataphractArmor/PrestigeCataphractArmor</texPath>
+      <shaderType>CutoutComplex</shaderType>
+    </graphicData>
+    <statBases>
+      <WorkToMake>150000</WorkToMake>
+      <MaxHitPoints>800</MaxHitPoints>
+      <ArmorRating_Sharp>1.5</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.7</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.8</ArmorRating_Heat>
+    </statBases>
+    <equippedStatOffsets>
+      <PsychicSensitivity>0.05</PsychicSensitivity>
+      <PsychicEntropyRecoveryRate>0.033</PsychicEntropyRecoveryRate>
+    </equippedStatOffsets>
+    <costList Inherit="False">
+      <ComponentSpacer>6</ComponentSpacer>
+      <Uranium>50</Uranium>
+      <Gold>18</Gold>
+      <BetaPoly>190</BetaPoly>
+    </costList>
+    <apparel>
+      <tags>
+        <li>PrestigeCombatGear</li>
+      </tags>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/PrestigeCataphractArmor/PrestigeCataphractArmor</wornGraphicPath>
+      <useWornGraphicMask>true</useWornGraphicMask>
+    </apparel>
+    <tradeTags>
+      <li>Armor</li>
+    </tradeTags>
+    <recipeMaker>
+      <displayPriority>165</displayPriority>
+    </recipeMaker>
+    <generateCommonality>0</generateCommonality>
+    <tradeability>Sellable</tradeability>
+  </ThingDef>
+  <ThingDef ParentName="ApparelArmorHelmetCataphractBase">
+    <defName>GT_AlphaPoly_Apparel_ArmorHelmetCataphract</defName>
+    <label>alpha-poly cataphract helmet</label>
+    <description>Reinforced with alpha-poly plating for improved sharp, blunt and heat protection and increased durability.\n\nA heavily-armored high-tech helmet, with a solid alpha-poly shell and indirect visual system for non-frontal view angles. It protects against all but the most powerful or luckily-aimed shots.\n\nArmor like this is used by imperial cataphracts to break heavily fortified positions in frontal assaults when no other option is available.</description>
+    <recipeMaker>
+      <displayPriority>120</displayPriority>
+    </recipeMaker>
+    <generateCommonality>0</generateCommonality>
+    <tradeability>Sellable</tradeability>
+    <costList Inherit="False">
+      <ComponentSpacer>1</ComponentSpacer>
+      <AlphaPoly>50</AlphaPoly>
+    </costList>
+    <statBases>
+      <MaxHitPoints>270</MaxHitPoints>
+      <ArmorRating_Sharp>1.35</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.6</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.7</ArmorRating_Heat>
+    </statBases>
+  </ThingDef>
+  <ThingDef ParentName="ApparelArmorHelmetCataphractBase">
+    <defName>GT_BetaPoly_Apparel_ArmorHelmetCataphract</defName>
+    <label>beta-poly cataphract helmet</label>
+    <description>Reinforced with beta-poly plating for improved sharp, blunt and heat protection and increased durability.\n\nA heavily-armored high-tech helmet, with a solid beta-poly shell and indirect visual system for non-frontal view angles. It protects against all but the most powerful or luckily-aimed shots.\n\nArmor like this is used by imperial cataphracts to break heavily fortified positions in frontal assaults when no other option is available.</description>
+    <recipeMaker>
+      <displayPriority>120</displayPriority>
+    </recipeMaker>
+    <generateCommonality>0</generateCommonality>
+    <tradeability>Sellable</tradeability>
+    <costList Inherit="False">
+      <ComponentSpacer>1</ComponentSpacer>
+      <BetaPoly>50</BetaPoly>
+    </costList>
+    <statBases>
+      <MaxHitPoints>360</MaxHitPoints>
+      <ArmorRating_Sharp>1.5</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.7</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.8</ArmorRating_Heat>
+    </statBases>
+  </ThingDef>
+  <ThingDef ParentName="ApparelArmorHelmetCataphractBase">
+    <defName>GT_AlphaPoly_Apparel_ArmorHelmetCataphractPrestige</defName>
+    <label>alpha-poly prestige cataphract helmet</label>
+    <description>Reinforced with alpha-poly plating for improved sharp, blunt and heat protection and increased durability.\n\nA heavily-armored high-tech helmet, with a solid alpha-poly shell and indirect visual system for non-frontal view angles. It protects against all but the most powerful or luckily-aimed shots.\n\nExpensive and beautiful, prestige armor like this is usually made for those of high status. Embedded eltex threads also enhance the wearer's psychic sensitivity.</description>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/PrestigeCataphractHelmet/PrestigeCataphractHelmet</texPath>
+      <shaderType>CutoutComplex</shaderType>
+      <drawSize>(0.9, 0.9)</drawSize>
+    </graphicData>
+    <statBases>
+      <WorkToMake>52500</WorkToMake>
+      <MaxHitPoints>270</MaxHitPoints>
+      <ArmorRating_Sharp>1.35</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.6</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.7</ArmorRating_Heat>
+    </statBases>
+    <equippedStatOffsets>
+      <PsychicSensitivity>0.05</PsychicSensitivity>
+      <PsychicEntropyRecoveryRate>0.033</PsychicEntropyRecoveryRate>
+    </equippedStatOffsets>
+    <costList Inherit="False">
+      <ComponentSpacer>1</ComponentSpacer>
+      <Gold>9</Gold>
+      <AlphaPoly>75</AlphaPoly>
+    </costList>
+    <apparel>
+      <tags>
+        <li>PrestigeCombatGear</li>
+      </tags>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/PrestigeCataphractHelmet/PrestigeCataphractHelmet</wornGraphicPath>
+      <useWornGraphicMask>true</useWornGraphicMask>
+    </apparel>
+    <recipeMaker>
+      <displayPriority>160</displayPriority>
+    </recipeMaker>
+    <generateCommonality>0</generateCommonality>
+    <tradeability>Sellable</tradeability>
+  </ThingDef>
+  <ThingDef ParentName="ApparelArmorHelmetCataphractBase">
+    <defName>GT_BetaPoly_Apparel_ArmorHelmetCataphractPrestige</defName>
+    <label>beta-poly prestige cataphract helmet</label>
+    <description>Reinforced with beta-poly plating for improved sharp, blunt and heat protection and increased durability.\n\nA heavily-armored high-tech helmet, with a solid beta-poly shell and indirect visual system for non-frontal view angles. It protects against all but the most powerful or luckily-aimed shots.\n\nExpensive and beautiful, prestige armor like this is usually made for those of high status. Embedded eltex threads also enhance the wearer's psychic sensitivity.</description>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/PrestigeCataphractHelmet/PrestigeCataphractHelmet</texPath>
+      <shaderType>CutoutComplex</shaderType>
+      <drawSize>(0.9, 0.9)</drawSize>
+    </graphicData>
+    <statBases>
+      <WorkToMake>52500</WorkToMake>
+      <MaxHitPoints>360</MaxHitPoints>
+      <ArmorRating_Sharp>1.5</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.7</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.8</ArmorRating_Heat>
+    </statBases>
+    <equippedStatOffsets>
+      <PsychicSensitivity>0.05</PsychicSensitivity>
+      <PsychicEntropyRecoveryRate>0.033</PsychicEntropyRecoveryRate>
+    </equippedStatOffsets>
+    <costList Inherit="False">
+      <ComponentSpacer>1</ComponentSpacer>
+      <Gold>9</Gold>
+      <BetaPoly>75</BetaPoly>
+    </costList>
+    <apparel>
+      <tags>
+        <li>PrestigeCombatGear</li>
+      </tags>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/PrestigeCataphractHelmet/PrestigeCataphractHelmet</wornGraphicPath>
+      <useWornGraphicMask>true</useWornGraphicMask>
+    </apparel>
+    <recipeMaker>
+      <displayPriority>160</displayPriority>
+    </recipeMaker>
+    <generateCommonality>0</generateCommonality>
+    <tradeability>Sellable</tradeability>
+  </ThingDef>
+  <ThingDef ParentName="ApparelArmorHelmetReconBase">
+    <defName>GT_AlphaPoly_Apparel_ArmorHelmetReconPrestige</defName>
+    <label>alpha-poly prestige recon helmet</label>
+    <description>Reinforced with alpha-poly plating for improved sharp, blunt and heat protection and increased durability.\n\nA high-tech armored helmet with a built-in status computer and a protective alpha-poly plate.\n\nExpensive and beautiful, prestige armor like this is usually made for those of high status. Embedded eltex threads also enhance the wearer's psychic sensitivity.</description>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/PrestigeReconHelmet/PrestigeReconHelmet</texPath>
+      <shaderType>CutoutComplex</shaderType>
+      <drawSize>(0.9, 0.9)</drawSize>
+    </graphicData>
+    <statBases>
+      <WorkToMake>31500</WorkToMake>
+      <MaxHitPoints>180</MaxHitPoints>
+      <ArmorRating_Sharp>1.07</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.5</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.56</ArmorRating_Heat>
+    </statBases>
+    <equippedStatOffsets>
+      <PsychicSensitivity>0.05</PsychicSensitivity>
+      <PsychicEntropyRecoveryRate>0.033</PsychicEntropyRecoveryRate>
+    </equippedStatOffsets>
+    <costList Inherit="False">
+      <ComponentSpacer>1</ComponentSpacer>
+      <Gold>4</Gold>
+      <AlphaPoly>40</AlphaPoly>
+    </costList>
+    <apparel>
+      <tags>
+        <li>PrestigeCombatGear</li>
+      </tags>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/PrestigeReconHelmet/PrestigeReconHelmet</wornGraphicPath>
+      <forceEyesVisibleForRotations>
+        <li>1</li>
+        <li>2</li>
+        <li>3</li>
+      </forceEyesVisibleForRotations>
+      <useWornGraphicMask>true</useWornGraphicMask>
+    </apparel>
+    <tradeTags>
+      <li>Armor</li>
+    </tradeTags>
+    <recipeMaker>
+      <displayPriority>140</displayPriority>
+    </recipeMaker>
+    <generateCommonality>0</generateCommonality>
+    <tradeability>Sellable</tradeability>
+  </ThingDef>
+  <ThingDef ParentName="ApparelArmorHelmetReconBase">
+    <defName>GT_BetaPoly_Apparel_ArmorHelmetReconPrestige</defName>
+    <label>beta-poly prestige recon helmet</label>
+    <description>Reinforced with beta-poly plating for improved sharp, blunt and heat protection and increased durability.\n\nA high-tech armored helmet with a built-in status computer and a protective beta-poly plate.\n\nExpensive and beautiful, prestige armor like this is usually made for those of high status. Embedded eltex threads also enhance the wearer's psychic sensitivity.</description>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/PrestigeReconHelmet/PrestigeReconHelmet</texPath>
+      <shaderType>CutoutComplex</shaderType>
+      <drawSize>(0.9, 0.9)</drawSize>
+    </graphicData>
+    <statBases>
+      <WorkToMake>31500</WorkToMake>
+      <MaxHitPoints>240</MaxHitPoints>
+      <ArmorRating_Sharp>1.22</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.6</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.66</ArmorRating_Heat>
+    </statBases>
+    <equippedStatOffsets>
+      <PsychicSensitivity>0.05</PsychicSensitivity>
+      <PsychicEntropyRecoveryRate>0.033</PsychicEntropyRecoveryRate>
+    </equippedStatOffsets>
+    <costList Inherit="False">
+      <ComponentSpacer>1</ComponentSpacer>
+      <Gold>4</Gold>
+      <BetaPoly>40</BetaPoly>
+    </costList>
+    <apparel>
+      <tags>
+        <li>PrestigeCombatGear</li>
+      </tags>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/PrestigeReconHelmet/PrestigeReconHelmet</wornGraphicPath>
+      <forceEyesVisibleForRotations>
+        <li>1</li>
+        <li>2</li>
+        <li>3</li>
+      </forceEyesVisibleForRotations>
+      <useWornGraphicMask>true</useWornGraphicMask>
+    </apparel>
+    <tradeTags>
+      <li>Armor</li>
+    </tradeTags>
+    <recipeMaker>
+      <displayPriority>140</displayPriority>
+    </recipeMaker>
+    <generateCommonality>0</generateCommonality>
+    <tradeability>Sellable</tradeability>
+  </ThingDef>
+  <ThingDef ParentName="ApparelArmorReconBase">
+    <defName>GT_AlphaPoly_Apparel_ArmorLocust</defName>
+    <label>alpha-poly locust armor</label>
+    <description>Reinforced with alpha-poly plating for improved sharp, blunt and heat protection and increased durability.\n\nA variant of recon armor with an integrated burst rocket for short-ranged flight. Locust armor is slightly less protective than standard recon armor. Each jump consumes a burst of fuel, so the armor must be reloaded after several uses.\n\nUnlike most ultratech military units, locusts train primarily with melee weapons. They usually avoid static shootouts, preferring to jump straight into enemy fortifications and fight hand-to-hand. They do poorly in static defense or confined quarters, but excel in mixed cover or shipcracking operations.</description>
+    <statBases>
+      <ArmorRating_Sharp>1.02</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.45</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.51</ArmorRating_Heat>
+      <JumpRange>23.9</JumpRange>
+      <MaxHitPoints>420</MaxHitPoints>
+    </statBases>
+    <recipeMaker>
+      <researchPrerequisites>
+        <li>JumpPack</li>
+        <li>ReconArmor</li>
+      </researchPrerequisites>
+      <displayPriority>125</displayPriority>
+    </recipeMaker>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/LocustArmor/LocustArmor</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <apparel>
+      <scoreOffset>4</scoreOffset>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/LocustArmor/LocustArmor</wornGraphicPath>
+    </apparel>
+    <costList Inherit="False">
+      <ComponentSpacer>3</ComponentSpacer>
+      <Uranium>10</Uranium>
+      <ComponentIndustrial>3</ComponentIndustrial>
+      <Chemfuel>100</Chemfuel>
+      <AlphaPoly>120</AlphaPoly>
+    </costList>
+    <comps>
+      <li Class="CompProperties_ApparelReloadable">
+        <maxCharges>5</maxCharges>
+        <ammoDef>Chemfuel</ammoDef>
+        <ammoCountPerCharge>20</ammoCountPerCharge>
+        <baseReloadTicks>60</baseReloadTicks>
+        <soundReload>Standard_Reload</soundReload>
+        <hotKey>Misc4</hotKey>
+        <chargeNoun>jump</chargeNoun>
+        <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+      </li>
+    </comps>
+    <verbs>
+      <li>
+        <verbClass>Verb_Jump</verbClass>
+        <label>jump</label>
+        <commandIcon>Things/Pawn/Humanlike/Apparel/JumpPack/JumpPack</commandIcon>
+        <violent>false</violent>
+        <hasStandardCommand>true</hasStandardCommand>
+        <onlyManualCast>True</onlyManualCast>
+        <forceNormalTimeSpeed>false</forceNormalTimeSpeed>
+        <warmupTime>0.5</warmupTime>
+        <warmupEffecter>JumpWarmupEffect</warmupEffecter>
+        <flightEffecterDef>JumpFlightEffect</flightEffecterDef>
+        <requireLineOfSight>true</requireLineOfSight>
+        <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+          <canTargetPawns>false</canTargetPawns>
+          <canTargetBuildings>false</canTargetBuildings>
+        </targetParams>
+      </li>
+    </verbs>
+    <generateCommonality>0</generateCommonality>
+    <tradeability>Sellable</tradeability>
+  </ThingDef>
+  <ThingDef ParentName="ApparelArmorReconBase">
+    <defName>GT_BetaPoly_Apparel_ArmorLocust</defName>
+    <label>beta-poly locust armor</label>
+    <description>Reinforced with beta-poly plating for improved sharp, blunt and heat protection and increased durability.\n\nA variant of recon armor with an integrated burst rocket for short-ranged flight. Locust armor is slightly less protective than standard recon armor. Each jump consumes a burst of fuel, so the armor must be reloaded after several uses.\n\nUnlike most ultratech military units, locusts train primarily with melee weapons. They usually avoid static shootouts, preferring to jump straight into enemy fortifications and fight hand-to-hand. They do poorly in static defense or confined quarters, but excel in mixed cover or shipcracking operations.</description>
+    <statBases>
+      <ArmorRating_Sharp>1.17</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.55</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.61</ArmorRating_Heat>
+      <JumpRange>23.9</JumpRange>
+      <MaxHitPoints>560</MaxHitPoints>
+    </statBases>
+    <recipeMaker>
+      <researchPrerequisites>
+        <li>JumpPack</li>
+        <li>ReconArmor</li>
+      </researchPrerequisites>
+      <displayPriority>125</displayPriority>
+    </recipeMaker>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/LocustArmor/LocustArmor</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <apparel>
+      <scoreOffset>4</scoreOffset>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/LocustArmor/LocustArmor</wornGraphicPath>
+    </apparel>
+    <costList Inherit="False">
+      <ComponentSpacer>3</ComponentSpacer>
+      <Uranium>10</Uranium>
+      <ComponentIndustrial>3</ComponentIndustrial>
+      <Chemfuel>100</Chemfuel>
+      <BetaPoly>120</BetaPoly>
+    </costList>
+    <comps>
+      <li Class="CompProperties_ApparelReloadable">
+        <maxCharges>5</maxCharges>
+        <ammoDef>Chemfuel</ammoDef>
+        <ammoCountPerCharge>20</ammoCountPerCharge>
+        <baseReloadTicks>60</baseReloadTicks>
+        <soundReload>Standard_Reload</soundReload>
+        <hotKey>Misc4</hotKey>
+        <chargeNoun>jump</chargeNoun>
+        <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+      </li>
+    </comps>
+    <verbs>
+      <li>
+        <verbClass>Verb_Jump</verbClass>
+        <label>jump</label>
+        <commandIcon>Things/Pawn/Humanlike/Apparel/JumpPack/JumpPack</commandIcon>
+        <violent>false</violent>
+        <hasStandardCommand>true</hasStandardCommand>
+        <onlyManualCast>True</onlyManualCast>
+        <forceNormalTimeSpeed>false</forceNormalTimeSpeed>
+        <warmupTime>0.5</warmupTime>
+        <warmupEffecter>JumpWarmupEffect</warmupEffecter>
+        <flightEffecterDef>JumpFlightEffect</flightEffecterDef>
+        <requireLineOfSight>true</requireLineOfSight>
+        <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+          <canTargetPawns>false</canTargetPawns>
+          <canTargetBuildings>false</canTargetBuildings>
+        </targetParams>
+      </li>
+    </verbs>
+    <generateCommonality>0</generateCommonality>
+    <tradeability>Sellable</tradeability>
+  </ThingDef>
+  <ThingDef ParentName="ApparelArmorPowerBase">
+    <defName>GT_AlphaPoly_Apparel_ArmorMarineGrenadier</defName>
+    <label>alpha-poly grenadier armor</label>
+    <description>Reinforced with alpha-poly plating for improved sharp, blunt and heat protection and increased durability.\n\nA variant of marine armor with an integrated frag launcher on the shoulder. The armor is slightly less protective than standard marine armor. The launcher can only hold a limited amount of ammo and must be reloaded after use.\n\nGrenadiers usually specialize in breaching buildings or internal ship bulkheads. While not effective at very long range, grenadiers can be surprisingly deadly in confined quarters.</description>
+    <costList Inherit="False">
+      <ComponentSpacer>4</ComponentSpacer>
+      <Uranium>20</Uranium>
+      <ComponentIndustrial>4</ComponentIndustrial>
+      <AlphaPoly>175</AlphaPoly>
+    </costList>
+    <statBases>
+      <ArmorRating_Sharp>1.16</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.5</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.59</ArmorRating_Heat>
+      <MaxHitPoints>510</MaxHitPoints>
+    </statBases>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/GrenadierArmor/GrenadierArmor</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <apparel>
+      <scoreOffset>4</scoreOffset>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/GrenadierArmor/GrenadierArmor</wornGraphicPath>
+    </apparel>
+    <comps>
+      <li Class="CompProperties_ApparelReloadable">
+        <maxCharges>2</maxCharges>
+        <ammoDef>Steel</ammoDef>
+        <ammoCountPerCharge>25</ammoCountPerCharge>
+        <baseReloadTicks>60</baseReloadTicks>
+        <soundReload>Standard_Reload</soundReload>
+        <hotKey>Misc4</hotKey>
+        <chargeNoun>grenade</chargeNoun>
+        <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+      </li>
+    </comps>
+    <verbs>
+      <li>
+        <label>launch frag grenade</label>
+        <verbClass>Verb_LaunchProjectileStatic</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <onlyManualCast>True</onlyManualCast>
+        <range>12.9</range>
+        <forcedMissRadius>1.9</forcedMissRadius>
+        <warmupTime>1.5</warmupTime>
+        <noiseRadius>4</noiseRadius>
+        <ai_IsBuildingDestroyer>true</ai_IsBuildingDestroyer>
+        <soundCast>Shot_IncendiaryLauncher</soundCast>
+        <soundCastTail>GunTail_Medium</soundCastTail>
+        <muzzleFlashScale>14</muzzleFlashScale>
+        <drawHighlightWithLineOfSight>true</drawHighlightWithLineOfSight>
+        <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+        </targetParams>
+        <defaultProjectile>Proj_GrenadierGrenade</defaultProjectile>
+        <rangedFireRulepack>Combat_RangedFire_Thrown</rangedFireRulepack>
+      </li>
+    </verbs>
+    <recipeMaker>
+      <displayPriority>130</displayPriority>
+    </recipeMaker>
+    <generateCommonality>0</generateCommonality>
+    <tradeability>Sellable</tradeability>
+  </ThingDef>
+  <ThingDef ParentName="ApparelArmorPowerBase">
+    <defName>GT_BetaPoly_Apparel_ArmorMarineGrenadier</defName>
+    <label>beta-poly grenadier armor</label>
+    <description>Reinforced with beta-poly plating for improved sharp, blunt and heat protection and increased durability.\n\nA variant of marine armor with an integrated frag launcher on the shoulder. The armor is slightly less protective than standard marine armor. The launcher can only hold a limited amount of ammo and must be reloaded after use.\n\nGrenadiers usually specialize in breaching buildings or internal ship bulkheads. While not effective at very long range, grenadiers can be surprisingly deadly in confined quarters.</description>
+    <costList Inherit="False">
+      <ComponentSpacer>4</ComponentSpacer>
+      <Uranium>20</Uranium>
+      <ComponentIndustrial>4</ComponentIndustrial>
+      <BetaPoly>175</BetaPoly>
+    </costList>
+    <statBases>
+      <ArmorRating_Sharp>1.31</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.6</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.69</ArmorRating_Heat>
+      <MaxHitPoints>680</MaxHitPoints>
+    </statBases>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/GrenadierArmor/GrenadierArmor</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <apparel>
+      <scoreOffset>4</scoreOffset>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/GrenadierArmor/GrenadierArmor</wornGraphicPath>
+    </apparel>
+    <comps>
+      <li Class="CompProperties_ApparelReloadable">
+        <maxCharges>2</maxCharges>
+        <ammoDef>Steel</ammoDef>
+        <ammoCountPerCharge>25</ammoCountPerCharge>
+        <baseReloadTicks>60</baseReloadTicks>
+        <soundReload>Standard_Reload</soundReload>
+        <hotKey>Misc4</hotKey>
+        <chargeNoun>grenade</chargeNoun>
+        <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+      </li>
+    </comps>
+    <verbs>
+      <li>
+        <label>launch frag grenade</label>
+        <verbClass>Verb_LaunchProjectileStatic</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <onlyManualCast>True</onlyManualCast>
+        <range>12.9</range>
+        <forcedMissRadius>1.9</forcedMissRadius>
+        <warmupTime>1.5</warmupTime>
+        <noiseRadius>4</noiseRadius>
+        <ai_IsBuildingDestroyer>true</ai_IsBuildingDestroyer>
+        <soundCast>Shot_IncendiaryLauncher</soundCast>
+        <soundCastTail>GunTail_Medium</soundCastTail>
+        <muzzleFlashScale>14</muzzleFlashScale>
+        <drawHighlightWithLineOfSight>true</drawHighlightWithLineOfSight>
+        <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+        </targetParams>
+        <defaultProjectile>Proj_GrenadierGrenade</defaultProjectile>
+        <rangedFireRulepack>Combat_RangedFire_Thrown</rangedFireRulepack>
+      </li>
+    </verbs>
+    <recipeMaker>
+      <displayPriority>130</displayPriority>
+    </recipeMaker>
+    <generateCommonality>0</generateCommonality>
+    <tradeability>Sellable</tradeability>
+  </ThingDef>
+  <ThingDef ParentName="ApparelArmorHelmetPowerBase">
+    <defName>GT_AlphaPoly_Apparel_ArmorMarineHelmetPrestige</defName>
+    <label>alpha-poly prestige marine helmet</label>
+    <description>Reinforced with alpha-poly plating for improved sharp, blunt and heat protection and increased durability.\n\nA marine armor helmet, with a built-in status computer and layered alpha-poly plates.\n\nExpensive and beautiful, prestige armor like this is usually made for those of high status. Embedded eltex threads also enhance the wearer's psychic sensitivity.</description>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/PrestigeMarineHelmet/PrestigeMarineHelmet</texPath>
+      <shaderType>CutoutComplex</shaderType>
+    </graphicData>
+    <statBases>
+      <WorkToMake>42000</WorkToMake>
+      <MaxHitPoints>225</MaxHitPoints>
+      <ArmorRating_Sharp>1.21</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.55</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.64</ArmorRating_Heat>
+    </statBases>
+    <equippedStatOffsets>
+      <PsychicSensitivity>0.05</PsychicSensitivity>
+      <PsychicEntropyRecoveryRate>0.033</PsychicEntropyRecoveryRate>
+    </equippedStatOffsets>
+    <costList Inherit="False">
+      <ComponentSpacer>1</ComponentSpacer>
+      <Gold>5</Gold>
+      <AlphaPoly>50</AlphaPoly>
+    </costList>
+    <randomStyleChance>0.5</randomStyleChance>
+    <randomStyle>
+      <li>
+        <styleDef>PrestigeMarineHelmet_Samurai</styleDef>
+      </li>
+    </randomStyle>
+    <apparel>
+      <tags>
+        <li>PrestigeCombatGear</li>
+      </tags>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/PrestigeMarineHelmet/PrestigeMarineHelmet</wornGraphicPath>
+      <useWornGraphicMask>true</useWornGraphicMask>
+      <forceEyesVisibleForRotations>
+        <li>1</li>
+        <li>2</li>
+        <li>3</li>
+      </forceEyesVisibleForRotations>
+    </apparel>
+    <recipeMaker>
+      <displayPriority>150</displayPriority>
+    </recipeMaker>
+    <generateCommonality>0</generateCommonality>
+    <tradeability>Sellable</tradeability>
+  </ThingDef>
+  <ThingDef ParentName="ApparelArmorHelmetPowerBase">
+    <defName>GT_BetaPoly_Apparel_ArmorMarineHelmetPrestige</defName>
+    <label>beta-poly prestige marine helmet</label>
+    <description>Reinforced with beta-poly plating for improved sharp, blunt and heat protection and increased durability.\n\nA marine armor helmet, with a built-in status computer and layered beta-poly plates.\n\nExpensive and beautiful, prestige armor like this is usually made for those of high status. Embedded eltex threads also enhance the wearer's psychic sensitivity.</description>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/PrestigeMarineHelmet/PrestigeMarineHelmet</texPath>
+      <shaderType>CutoutComplex</shaderType>
+    </graphicData>
+    <statBases>
+      <WorkToMake>42000</WorkToMake>
+      <MaxHitPoints>300</MaxHitPoints>
+      <ArmorRating_Sharp>1.36</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.65</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.74</ArmorRating_Heat>
+    </statBases>
+    <equippedStatOffsets>
+      <PsychicSensitivity>0.05</PsychicSensitivity>
+      <PsychicEntropyRecoveryRate>0.033</PsychicEntropyRecoveryRate>
+    </equippedStatOffsets>
+    <costList Inherit="False">
+      <ComponentSpacer>1</ComponentSpacer>
+      <Gold>5</Gold>
+      <BetaPoly>50</BetaPoly>
+    </costList>
+    <randomStyleChance>0.5</randomStyleChance>
+    <randomStyle>
+      <li>
+        <styleDef>PrestigeMarineHelmet_Samurai</styleDef>
+      </li>
+    </randomStyle>
+    <apparel>
+      <tags>
+        <li>PrestigeCombatGear</li>
+      </tags>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/PrestigeMarineHelmet/PrestigeMarineHelmet</wornGraphicPath>
+      <useWornGraphicMask>true</useWornGraphicMask>
+      <forceEyesVisibleForRotations>
+        <li>1</li>
+        <li>2</li>
+        <li>3</li>
+      </forceEyesVisibleForRotations>
+    </apparel>
+    <recipeMaker>
+      <displayPriority>150</displayPriority>
+    </recipeMaker>
+    <generateCommonality>0</generateCommonality>
+    <tradeability>Sellable</tradeability>
+  </ThingDef>
+  <ThingDef ParentName="ApparelArmorPowerBase">
+    <defName>GT_AlphaPoly_Apparel_ArmorMarinePrestige</defName>
+    <label>alpha-poly prestige marine armor</label>
+    <description>Reinforced with alpha-poly plating for improved sharp, blunt and heat protection and increased durability.\n\nA suit of powered armor. Layered alpha-poly plates are very effective at stopping attacks, with few vulnerable joint sections. Neuro-memetic assistors allow a human to wear the armor and still move easily.\n\nExpensive and beautiful, prestige armor like this is usually made for those of high status. Embedded eltex threads also enhance the wearer's psychic sensitivity.</description>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/PrestigeMarineArmor/PrestigeMarineArmor</texPath>
+      <shaderType>CutoutComplex</shaderType>
+    </graphicData>
+    <statBases>
+      <WorkToMake>120000</WorkToMake>
+      <MaxHitPoints>510</MaxHitPoints>
+      <ArmorRating_Sharp>1.21</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.55</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.64</ArmorRating_Heat>
+    </statBases>
+    <equippedStatOffsets>
+      <PsychicSensitivity>0.05</PsychicSensitivity>
+      <PsychicEntropyRecoveryRate>0.033</PsychicEntropyRecoveryRate>
+    </equippedStatOffsets>
+    <costList Inherit="False">
+      <ComponentSpacer>4</ComponentSpacer>
+      <Uranium>20</Uranium>
+      <Gold>10</Gold>
+      <AlphaPoly>120</AlphaPoly>
+    </costList>
+    <apparel>
+      <tags>
+        <li>PrestigeCombatGear</li>
+      </tags>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/PrestigeMarineArmor/PrestigeMarineArmor</wornGraphicPath>
+      <forceEyesVisibleForRotations>
+        <li>1</li>
+        <li>2</li>
+        <li>3</li>
+      </forceEyesVisibleForRotations>
+      <useWornGraphicMask>true</useWornGraphicMask>
+    </apparel>
+    <recipeMaker>
+      <displayPriority>155</displayPriority>
+    </recipeMaker>
+    <generateCommonality>0</generateCommonality>
+    <tradeability>Sellable</tradeability>
+  </ThingDef>
+  <ThingDef ParentName="ApparelArmorPowerBase">
+    <defName>GT_BetaPoly_Apparel_ArmorMarinePrestige</defName>
+    <label>beta-poly prestige marine armor</label>
+    <description>Reinforced with beta-poly plating for improved sharp, blunt and heat protection and increased durability.\n\nA suit of powered armor. Layered beta-poly plates are very effective at stopping attacks, with few vulnerable joint sections. Neuro-memetic assistors allow a human to wear the armor and still move easily.\n\nExpensive and beautiful, prestige armor like this is usually made for those of high status. Embedded eltex threads also enhance the wearer's psychic sensitivity.</description>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/PrestigeMarineArmor/PrestigeMarineArmor</texPath>
+      <shaderType>CutoutComplex</shaderType>
+    </graphicData>
+    <statBases>
+      <WorkToMake>120000</WorkToMake>
+      <MaxHitPoints>680</MaxHitPoints>
+      <ArmorRating_Sharp>1.36</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.65</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.74</ArmorRating_Heat>
+    </statBases>
+    <equippedStatOffsets>
+      <PsychicSensitivity>0.05</PsychicSensitivity>
+      <PsychicEntropyRecoveryRate>0.033</PsychicEntropyRecoveryRate>
+    </equippedStatOffsets>
+    <costList Inherit="False">
+      <ComponentSpacer>4</ComponentSpacer>
+      <Uranium>20</Uranium>
+      <Gold>10</Gold>
+      <BetaPoly>120</BetaPoly>
+    </costList>
+    <apparel>
+      <tags>
+        <li>PrestigeCombatGear</li>
+      </tags>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/PrestigeMarineArmor/PrestigeMarineArmor</wornGraphicPath>
+      <forceEyesVisibleForRotations>
+        <li>1</li>
+        <li>2</li>
+        <li>3</li>
+      </forceEyesVisibleForRotations>
+      <useWornGraphicMask>true</useWornGraphicMask>
+    </apparel>
+    <recipeMaker>
+      <displayPriority>155</displayPriority>
+    </recipeMaker>
+    <generateCommonality>0</generateCommonality>
+    <tradeability>Sellable</tradeability>
+  </ThingDef>
+  <ThingDef ParentName="ApparelArmorReconBase">
+    <defName>GT_AlphaPoly_Apparel_ArmorReconPrestige</defName>
+    <label>alpha-poly prestige recon armor</label>
+    <description>Reinforced with alpha-poly plating for improved sharp, blunt and heat protection and increased durability.\n\nA suit of light partially-powered armor, designed to permit quick movement. alpha-poly plates block attacks without compromising mobility, and neuro-memetic assistors in the lower body allow a human to wear the armor and still move easily.\n\nExpensive and beautiful, prestige armor like this is usually made for those of high status. Embedded eltex threads also enhance the wearer's psychic sensitivity.</description>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/PrestigeReconArmor/PrestigeReconArmor</texPath>
+      <shaderType>CutoutComplex</shaderType>
+    </graphicData>
+    <statBases>
+      <WorkToMake>90000</WorkToMake>
+      <MaxHitPoints>420</MaxHitPoints>
+      <ArmorRating_Sharp>1.07</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.5</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.56</ArmorRating_Heat>
+    </statBases>
+    <equippedStatOffsets>
+      <PsychicSensitivity>0.05</PsychicSensitivity>
+      <PsychicEntropyRecoveryRate>0.033</PsychicEntropyRecoveryRate>
+    </equippedStatOffsets>
+    <costList Inherit="False">
+      <ComponentSpacer>3</ComponentSpacer>
+      <Uranium>10</Uranium>
+      <Gold>9</Gold>
+      <AlphaPoly>100</AlphaPoly>
+    </costList>
+    <apparel>
+      <tags>
+        <li>PrestigeCombatGear</li>
+      </tags>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/PrestigeReconArmor/PrestigeReconArmor</wornGraphicPath>
+      <useWornGraphicMask>true</useWornGraphicMask>
+    </apparel>
+    <recipeMaker>
+      <displayPriority>145</displayPriority>
+    </recipeMaker>
+    <generateCommonality>0</generateCommonality>
+    <tradeability>Sellable</tradeability>
+  </ThingDef>
+  <ThingDef ParentName="ApparelArmorReconBase">
+    <defName>GT_BetaPoly_Apparel_ArmorReconPrestige</defName>
+    <label>beta-poly prestige recon armor</label>
+    <description>Reinforced with beta-poly plating for improved sharp, blunt and heat protection and increased durability.\n\nA suit of light partially-powered armor, designed to permit quick movement. beta-poly plates block attacks without compromising mobility, and neuro-memetic assistors in the lower body allow a human to wear the armor and still move easily.\n\nExpensive and beautiful, prestige armor like this is usually made for those of high status. Embedded eltex threads also enhance the wearer's psychic sensitivity.</description>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/PrestigeReconArmor/PrestigeReconArmor</texPath>
+      <shaderType>CutoutComplex</shaderType>
+    </graphicData>
+    <statBases>
+      <WorkToMake>90000</WorkToMake>
+      <MaxHitPoints>560</MaxHitPoints>
+      <ArmorRating_Sharp>1.22</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.6</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.66</ArmorRating_Heat>
+    </statBases>
+    <equippedStatOffsets>
+      <PsychicSensitivity>0.05</PsychicSensitivity>
+      <PsychicEntropyRecoveryRate>0.033</PsychicEntropyRecoveryRate>
+    </equippedStatOffsets>
+    <costList Inherit="False">
+      <ComponentSpacer>3</ComponentSpacer>
+      <Uranium>10</Uranium>
+      <Gold>9</Gold>
+      <BetaPoly>100</BetaPoly>
+    </costList>
+    <apparel>
+      <tags>
+        <li>PrestigeCombatGear</li>
+      </tags>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/PrestigeReconArmor/PrestigeReconArmor</wornGraphicPath>
+      <useWornGraphicMask>true</useWornGraphicMask>
+    </apparel>
+    <recipeMaker>
+      <displayPriority>145</displayPriority>
+    </recipeMaker>
+    <generateCommonality>0</generateCommonality>
+    <tradeability>Sellable</tradeability>
+  </ThingDef>
+</Defs>

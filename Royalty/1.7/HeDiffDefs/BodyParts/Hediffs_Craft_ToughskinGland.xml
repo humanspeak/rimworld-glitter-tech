@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <RecipeDef>
+        <defName>CraftToughskinGland</defName>
+        <label>craft toughskin gland</label>
+        <description>Fabricate a toughskin gland implant.</description>
+        <jobString>Crafting toughskin gland.</jobString>
+        <!-- Work -->
+        <workAmount>40000</workAmount>
+        <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+        <workSkill>Crafting</workSkill>
+        <effectWorking>Smith</effectWorking>
+        <soundWorking>Recipe_Machining</soundWorking>
+        <!-- Where -->
+        <recipeUsers>
+            <li>RobAssem</li>
+        </recipeUsers>
+        <!-- Optional but nice to gate behind same research as core -->
+        <researchPrerequisite>SkinHardening</researchPrerequisite>
+        <!-- Costs match the Royalty item -->
+        <ingredients>
+            <li>
+                <filter>
+                    <thingDefs>
+                        <li>Plasteel</li>
+                    </thingDefs>
+                </filter>
+                <count>15</count>
+            </li>
+            <li>
+                <filter>
+                    <thingDefs>
+                        <li>ComponentSpacer</li>
+                    </thingDefs>
+                </filter>
+                <count>4</count>
+            </li>
+        </ingredients>
+        <fixedIngredientFilter>
+            <thingDefs>
+                <li>Plasteel</li>
+                <li>ComponentSpacer</li>
+            </thingDefs>
+        </fixedIngredientFilter>
+        <products>
+            <li>
+                <thingDef>ToughskinGland</thingDef>
+                <count>1</count>
+            </li>
+        </products>
+    </RecipeDef>
+</Defs>

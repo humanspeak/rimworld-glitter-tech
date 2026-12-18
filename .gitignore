@@ -1,0 +1,7 @@
+*.bak
+*.log
+*.vdf
+About/PublishedFileId.txt
+.vs/
+bin/
+obj/

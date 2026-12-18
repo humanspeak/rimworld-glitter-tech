@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Glitter Tech Expanded</name>
+  <author>humanspeak (1.7), Xavior</author>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+      <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
+    </li>
+  </modDependencies>
+  <packageId>humanspeak.glittertechexpanded</packageId>
+  <forceLoadAfter>
+    <li>Ludeon.RimWorld</li>
+    <li>Ludeon.RimWorld.Royalty</li>
+    <li>Ludeon.RimWorld.Ideology</li>
+    <li>Ludeon.RimWorld.Biotech</li>
+    <li>Ludeon.RimWorld.Anomaly</li>
+    <li>Ludeon.RimWorld.Odyssey</li>
+    <li>sarg.alphamechs</li>
+    <li>oskarpotocki.vanillafactionsexpanded.core</li>
+  </forceLoadAfter>
+  <description>Adds advanced materials, weapons, buildings and research. Choose allowed plating on 24 armor bills with the relevant DLC enabled. Pawns try Beta-poly, then Alpha-poly, then the standard recipe. Requires Harmony.
+
+Based on Glitter Tech by Sam and the update by Xavior. The original GlitterTech.dll is included as a binary. Source for the armor bill extension is included separately.
+Based on https://steamcommunity.com/sharedfiles/filedetails/?id=2558099206
+
+Enable only one version of this mod.</description>
+  <incompatibleWith>
+    <li>xavior.glittertech</li>
+  </incompatibleWith>
+</ModMetaData>
