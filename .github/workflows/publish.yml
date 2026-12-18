@@ -95,6 +95,7 @@ jobs:
           test ! -e content/.github
           test ! -e content/About/PublishedFileId.txt
           test -s content/About/Preview.png
+          test "$(stat -c%s content/About/Preview.png)" -lt 1048576
 
       - uses: actions/setup-dotnet@v6
         with:
@@ -111,6 +112,12 @@ jobs:
         run: |
           import os, pathlib, re, xml.etree.ElementTree as ET
           root = pathlib.Path('content')
+          title = pathlib.Path('workshop/title.txt').read_text(encoding='utf-8').strip()
+          description = pathlib.Path('workshop/description.bbcode').read_text(encoding='utf-8').strip()
+          assert 0 < len(title.encode()) < 129 and '\n' not in title
+          assert description.startswith('[h1]') and len(description.encode()) < 8000
+          assert not any(c in title + description for c in ('"', '\\', '\0')), 'Unsupported VDF character'
+          assert not (root / 'workshop').exists()
           for file in root.rglob('*'):
               if file.is_symlink() or (file.is_file() and file.suffix.lower() not in
                   {'.xml', '.dll', '.png', '.dds', '.wav'}):
@@ -169,6 +176,13 @@ jobs:
             echo "ready=true" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Read Workshop listing from the same commit
+        if: steps.cfg.outputs.ready == 'true'
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: workshop
+
       - name: Download validated mod directory
         if: steps.cfg.outputs.ready == 'true'
         uses: actions/download-artifact@v8
@@ -213,6 +227,9 @@ jobs:
             "appid" "294100"
             "publishedfileid" "$WORKSHOP_ITEM_ID"
             "contentfolder" "$content"
+            "previewfile" "$content/About/Preview.png"
+            "title" "$(cat workshop/title.txt)"
+            "description" "$(cat workshop/description.bbcode)"
             "changenote" "$note"
           }
           EOF
